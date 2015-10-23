@@ -32,6 +32,7 @@ $session = new Session(array(
     )
 ));
 ```
+> $session will be used as an example variable at this documentation page.
 
 Retrieving Session Data
 -----------------------
@@ -48,6 +49,7 @@ $session->userdata('item');    // for backwards compatibility, through userdata(
 ```
 > Where 'item' is the array key corresponding to the item you wish to fetch. 
 
+
 For example, to assign a previously stored ‘name’ item to the $name variable, you will do this:
 ```php
 $name = $_SESSION['name'];
@@ -62,6 +64,7 @@ $name = $this->session->userdata('name');
 ```
 > The userdata() method returns NULL if the item you are trying to access does not exist. 
 
+
 If you want to retrieve all of the existing userdata, you can simply omit the item key (magic getter only works for properties):
 ```php
 $_SESSION
@@ -69,4 +72,39 @@ $_SESSION
 // or:
 
 $this->session->userdata();
+```
+
+Adding Session Data
+-------------------
+Let’s say a particular user logs into your site. Once authenticated, you could add their username and e-mail address to the session, making that data globally available to you without having to run a database query when you need it.
+
+You can simply assign data to the $_SESSION array, as with any other variable. Or as a property of $session.
+
+Alternatively, the old method of assigning it as “userdata” is also available. That however passing an array containing your new data to the set_userdata() method:
+
+```php
+$new_data = array(
+    'username' => 'o2system',
+    'email' => 'user@o2system.in,
+    'is_logged_in' => TRUE
+);
+
+$session->set_userdata($new_data);
+```
+> Where $new_data is an associative array containing your new data.
+
+
+If you want to add userdata one value at a time, set_userdata() also supports this syntax:
+```php
+$session->set_userdata('some_name', 'some_value');
+```
+
+If you want to verify that a session value exists, simply check with isset():
+```php
+// returns FALSE if the 'some_name' item doesn't exist or is NULL,
+// TRUE otherwise:
+isset($_SESSION['some_name'])
+
+// Or you can call has_userdata():
+$session->has_userdata('some_name');
 ```
