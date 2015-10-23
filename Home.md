@@ -16,50 +16,25 @@ Supported Storage Drivers
 - Redis
 - Memcached
 
-Installation
-------------
-The best way to install O2Session is to use [Composer][7]
-```
-composer require o2system/o2session:"dev-master"
-```
+How do Sessions work?
+---------------------
+When a page is loaded, the session class will check to see if valid session cookie is sent by the user’s browser. If a sessions cookie does not exist (or if it doesn’t match one stored on the server or has expired) a new session will be created and saved.
 
-Usage
------
-```php
-use O2System\Session;
+If a valid session does exist, its information will be updated. With each update, the session ID may be regenerated if configured to do so.
 
-// Starting Session
-$session = new Session(array(
-    'storage' => array(
-        'name' => 'session_name',
-        'driver' => 'files',
-        'save_path' => 'path/to/session/storage',
-        'lifetime' => 3600,
-        'regenerate_time' => 600,
-        'regenerate_id' => FALSE,
-        'match_ip' => TRUE
-    ),
-    'cookie' => array(
-        'prefix' => 'cookie_',
-        'lifetime' => 7200,
-        'domain' => '',
-        'path' => '/',
-        'secure' => FALSE,
-        'httponly' => TRUE
-    )
-));
+It’s important for you to understand that once initialized, the Session class runs automatically. There is nothing you need to do to cause the above behavior to happen. You can, as you can see at the documentation page, work with session data, but the process of reading, writing, and updating a session is automatic.
 
-// Set session userdata
-$session->set_userdata('foo', ['bar' => 'something']);
+> Under CLI, the Session library will automatically halt itself, as this is a concept based entirely on the HTTP protocol.
 
-// Get session userdata
-$foo = $session->userdata('foo');
+What is Session Data?
+---------------------
+Session data is simply an array associated with a particular session ID (cookie).
 
-// Get all session data
-$userdata = $session->get_userdata();
-```
+If you’ve used sessions in PHP before, you should be familiar with PHP’s $_SESSION superglobal (if not, please read the content on that link).
 
-More details at the [Wiki][6]. (Coming Soon)
+O2Session gives access to its session data through the same means, as it uses the session handlers’ mechanism provided by PHP. Using session data is as simple as manipulating (read, set and unset values) the $_SESSION array.
+
+In addition, O2Session also provides 2 special types of session data that are further explained at the documentation page: flashdata and tempdata.
 
 Ideas and Suggestions
 ---------------------
