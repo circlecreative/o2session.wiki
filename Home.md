@@ -36,6 +36,12 @@ O2Session gives access to its session data through the same means, as it uses th
 
 In addition, O2Session also provides 2 special types of session data that are further explained at the documentation page: flashdata and tempdata.
 
+Documentation
+-------
+* [English](https://github.com/circlecreative/o2session/wiki/Documentation(EN))
+* [Indonesian](https://github.com/circlecreative/o2session/wiki/Documentation(ID))
+
+
 Ideas and Suggestions
 ---------------------
 Please kindly mail us at [developer@o2system.in][9].
