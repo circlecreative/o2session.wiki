@@ -1,4 +1,4 @@
-Installation
+Instalasi
 ------------
 Cara terbaik untuk menginstal O2Session adalah dengan menggunakan [Komposer] (https://getcomposer.org)
 ```
