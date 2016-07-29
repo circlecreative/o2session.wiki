@@ -30,11 +30,5 @@ Besides of the above methods, you could better install the package via composer 
 by execute following command:
 
 ```bash
-composer require o2system/o2session:"dev-master"
-```
-
-then do:
-
-```bash
-composer install
+composer require o2system/o2session"
 ```
